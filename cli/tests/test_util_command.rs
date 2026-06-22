@@ -57,6 +57,26 @@ fn test_util_config_schema() {
 }
 
 #[test]
+fn test_util_usage_spec() {
+    let test_env = TestEnvironment::default();
+    let output = test_env
+        .run_jj_in(".", ["util", "usage-spec"])
+        .success()
+        .normalize_stdout_with(|stdout| {
+            assert!(stdout.contains(r#"cmd usage-spec help="Print a usage CLI specification""#));
+            let mut lines = stdout.lines().take(2).collect::<Vec<_>>();
+            lines.push("[...]");
+            format!("{}\n", lines.join("\n"))
+        });
+    insta::assert_snapshot!(output, @"
+    name jj
+    bin jj
+    [...]
+    [EOF]
+    ");
+}
+
+#[test]
 fn test_gc_args() {
     let test_env = TestEnvironment::default();
     test_env.run_jj_in(".", ["git", "init", "repo"]).success();
