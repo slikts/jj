@@ -1,4 +1,9 @@
 /target/
+/tools/jj-export-napi/target/
+/node_modules/
+/index.js
+/*.node
+/pnpm-lock.yaml
 /rendered-docs
 .direnv
 .envrc

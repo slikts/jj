@@ -399,7 +399,7 @@ fn commit_from_proto(mut proto: crate::protos::simple_store::Commit) -> Commit {
     }
 }
 
-fn tree_to_proto(tree: &Tree) -> crate::protos::simple_store::Tree {
+pub fn tree_to_proto(tree: &Tree) -> crate::protos::simple_store::Tree {
     let mut proto = crate::protos::simple_store::Tree::default();
     for entry in tree.entries() {
         proto
@@ -425,7 +425,7 @@ fn tree_from_proto(proto: crate::protos::simple_store::Tree) -> Tree {
     Tree::from_sorted_entries(entries)
 }
 
-fn tree_value_to_proto(value: &TreeValue) -> crate::protos::simple_store::TreeValue {
+pub fn tree_value_to_proto(value: &TreeValue) -> crate::protos::simple_store::TreeValue {
     let mut proto = crate::protos::simple_store::TreeValue::default();
     match value {
         TreeValue::File {

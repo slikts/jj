@@ -1,0 +1,32 @@
+{
+  "name": "@slikts/jj-export",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "*.node"
+  ],
+  "scripts": {
+    "prepare": "napi build --manifest-path tools/jj-export-napi/Cargo.toml --output-dir . --platform --release --esm --strip",
+    "build:native": "napi build --manifest-path tools/jj-export-napi/Cargo.toml --output-dir . --platform --release --esm --strip",
+    "test:native": "cargo test --manifest-path tools/jj-export-napi/Cargo.toml"
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "^3.7.2"
+  },
+  "napi": {
+    "binaryName": "jj_export_napi",
+    "packageName": "@slikts/jj-export",
+    "targets": [
+      "x86_64-unknown-linux-gnu",
+      "aarch64-unknown-linux-gnu",
+      "x86_64-apple-darwin",
+      "aarch64-apple-darwin",
+      "x86_64-pc-windows-msvc"
+    ]
+  }
+}

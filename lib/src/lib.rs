@@ -48,6 +48,7 @@ pub mod diff_presentation;
 pub mod dsl_util;
 pub(crate) mod eol;
 pub mod evolution;
+pub mod export_proto;
 pub mod extensions_map;
 pub mod file_util;
 pub mod files;

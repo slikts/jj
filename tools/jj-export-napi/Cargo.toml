@@ -1,0 +1,23 @@
+[package]
+name = "jj-export-napi"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+futures = "0.3.32"
+jj-cli = { path = "../../cli" }
+jj-lib = { path = "../../lib" }
+napi = { version = "3", default-features = false, features = ["napi8"] }
+napi-derive = "3"
+pollster = "0.4.0"
+prost = "0.14.3"
+thiserror = "2.0.17"
+
+[build-dependencies]
+napi-build = "2"

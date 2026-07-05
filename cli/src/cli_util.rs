@@ -2740,7 +2740,10 @@ pub fn find_workspace_dir(cwd: &Path) -> &Path {
         .unwrap_or(cwd)
 }
 
-fn map_workspace_load_error(err: WorkspaceLoadError, user_wc_path: Option<&str>) -> CommandError {
+pub fn map_workspace_load_error(
+    err: WorkspaceLoadError,
+    user_wc_path: Option<&str>,
+) -> CommandError {
     match err {
         WorkspaceLoadError::NoWorkspaceHere(wc_path) => {
             // Prefer user-specified path instead of absolute wc_path if any.
